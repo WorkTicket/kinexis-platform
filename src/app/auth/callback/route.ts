@@ -1,7 +1,13 @@
 import { NextResponse } from "next/server";
 import { safeNextPath } from "@/lib/auth/paths";
 import { createSupabaseServerClient, createSupabaseServiceClient } from "@/lib/db/supabase";
+import { NOINDEX_ROBOTS_HEADER } from "@/lib/seo-metadata";
 import type { EmailOtpType } from "@supabase/supabase-js";
+
+function withNoIndex(response: NextResponse) {
+  response.headers.set(NOINDEX_ROBOTS_HEADER.key, NOINDEX_ROBOTS_HEADER.value);
+  return response;
+}
 
 export async function GET(request: Request) {
   const url = new URL(request.url);
@@ -15,12 +21,12 @@ export async function GET(request: Request) {
   // sent to a server route. Return a tiny same-origin bridge so the browser can
   // carry that fragment to the client reset page for Supabase to consume.
   if (isRecovery && !code && !tokenHash) {
-    return new NextResponse(`<!doctype html><html><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><title>Continue password recovery</title></head><body><p>Continuing password recovery…</p><script>window.location.replace('/reset-password' + window.location.hash);</script><noscript><a href="/forgot-password">Request a new recovery link</a></noscript></body></html>`, {
+    return withNoIndex(new NextResponse(`<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer"><title>Continue password recovery</title></head><body><p>Continuing password recovery…</p><script>window.location.replace('/reset-password' + window.location.hash);</script><noscript><a href="/forgot-password">Request a new recovery link</a></noscript></body></html>`, {
       headers: {
         "Cache-Control": "no-store",
         "Content-Type": "text/html; charset=utf-8",
       },
-    });
+    }));
   }
 
   if (code || (tokenHash && requestedType)) {
@@ -41,11 +47,11 @@ export async function GET(request: Request) {
           await svc.auth.admin.updateUserById(data.user.id, { user_metadata: { ...data.user.user_metadata, team_invitation_id: null } });
         }
       }
-      return NextResponse.redirect(new URL(next, url.origin));
+      return withNoIndex(NextResponse.redirect(new URL(next, url.origin)));
     }
   }
 
   const errorUrl = new URL(isRecovery ? "/forgot-password" : "/login", url.origin);
   errorUrl.searchParams.set("error", isRecovery ? "That recovery link is invalid or has expired. Request a new one." : "That sign-in link is invalid or has expired. Please try again.");
-  return NextResponse.redirect(errorUrl);
+  return withNoIndex(NextResponse.redirect(errorUrl));
 }

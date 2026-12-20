@@ -1,8 +1,14 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getCurrentUser, isPlatformAdmin } from "@/lib/auth/membership";
 import { LogoutButton } from "@/components/auth/LogoutButton";
+import { NOINDEX_ROBOTS } from "@/lib/seo-metadata";
+
+export const metadata: Metadata = {
+  robots: NOINDEX_ROBOTS,
+};
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const user = await getCurrentUser();

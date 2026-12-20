@@ -3,7 +3,31 @@ import robots from "@/app/robots";
 import sitemap from "@/app/sitemap";
 import { metadata as homePageMetadata } from "@/app/(marketing)/page";
 import { metadata as pricingPageMetadata } from "@/app/(marketing)/pricing/page";
-import { CONNECT_METADATA_BASE, CONNECT_SITE_URL } from "@/lib/seo-metadata";
+import { metadata as loginMetadata } from "@/app/login/layout";
+import { metadata as signupMetadata } from "@/app/signup/layout";
+import { metadata as forgotPasswordMetadata } from "@/app/forgot-password/layout";
+import { metadata as resetPasswordMetadata } from "@/app/reset-password/layout";
+import { metadata as onboardingMetadata } from "@/app/onboarding/layout";
+import { metadata as appMetadata } from "@/app/app/layout";
+import { metadata as adminMetadata } from "@/app/admin/layout";
+import { metadata as billingSuccessMetadata } from "@/app/billing/success/page";
+import { metadata as billingCancelMetadata } from "@/app/billing/cancel/page";
+import nextConfig from "../../next.config";
+import {
+  CONNECT_METADATA_BASE,
+  CONNECT_SITE_URL,
+  NOINDEX_HEADER_SOURCES,
+  NOINDEX_ROBOTS,
+  NOINDEX_ROBOTS_HEADER,
+} from "@/lib/seo-metadata";
+
+const noIndexMetadata = {
+  robots: {
+    index: false,
+    follow: false,
+    googleBot: { index: false, follow: false },
+  },
+};
 
 describe("Connect crawl metadata", () => {
   it("pins the live home and pricing SEO metadata to the production origin", () => {
@@ -20,38 +44,79 @@ describe("Connect crawl metadata", () => {
         "Automatically text customers after unanswered calls, manage two-way replies in one inbox, and track recovered leads with KINEXIS Connect for service businesses.",
       alternates: { canonical: "https://connect.kinexisdigital.com/" },
     });
+    expect(homePageMetadata.robots).toBeUndefined();
     expect(pricingPageMetadata).toMatchObject({
       title: { absolute: "Pricing | KINEXIS Connect" },
       description:
         "Compare KINEXIS Connect monthly plans for missed-call follow-up, two-way customer conversations, team inbox tools, and lead analytics.",
       alternates: { canonical: "https://connect.kinexisdigital.com/pricing" },
     });
+    expect(pricingPageMetadata.robots).toBeUndefined();
   });
 
-  it("preserves the live robots policy and sitemap location", () => {
+  it("lets Googlebot crawl auth and private HTML routes while keeping APIs disallowed", () => {
     const result = robots();
     expect(result).toEqual({
       rules: {
         userAgent: "*",
-        allow: "/",
-        disallow: [
-          "/app",
-          "/admin",
-          "/app/",
-          "/admin/",
-          "/onboarding",
-          "/onboarding/",
-          "/auth/",
+        allow: [
+          "/",
           "/login",
           "/signup",
           "/forgot-password",
           "/reset-password",
+          "/auth/",
+          "/onboarding",
+          "/onboarding/",
           "/billing/",
-          "/api/",
+          "/app",
+          "/app/",
+          "/admin",
+          "/admin/",
         ],
+        disallow: ["/api/"],
       },
       host: "https://connect.kinexisdigital.com",
       sitemap: "https://connect.kinexisdigital.com/sitemap.xml",
+    });
+    expect(result.rules).not.toEqual(
+      expect.objectContaining({
+        disallow: expect.arrayContaining(["/login", "/signup"]),
+      }),
+    );
+  });
+
+  it("emits noindex,nofollow metadata on auth, onboarding, billing, and dashboard routes", () => {
+    for (const metadata of [
+      loginMetadata,
+      signupMetadata,
+      forgotPasswordMetadata,
+      resetPasswordMetadata,
+      onboardingMetadata,
+      appMetadata,
+      adminMetadata,
+      billingSuccessMetadata,
+      billingCancelMetadata,
+    ]) {
+      expect(metadata).toMatchObject(noIndexMetadata);
+    }
+    expect(NOINDEX_ROBOTS).toMatchObject(noIndexMetadata.robots);
+  });
+
+  it("sets X-Robots-Tag noindex headers on non-public Connect routes", async () => {
+    const headers = await nextConfig.headers?.();
+    expect(headers).toEqual(
+      NOINDEX_HEADER_SOURCES.map((source) => ({
+        source,
+        headers: [NOINDEX_ROBOTS_HEADER],
+      })),
+    );
+    expect(NOINDEX_HEADER_SOURCES).toEqual(
+      expect.arrayContaining(["/login", "/signup", "/app", "/admin"]),
+    );
+    expect(NOINDEX_ROBOTS_HEADER).toEqual({
+      key: "X-Robots-Tag",
+      value: "noindex, nofollow",
     });
   });
 
