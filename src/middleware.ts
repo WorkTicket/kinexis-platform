@@ -1,7 +1,13 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { NOINDEX_ROBOTS_HEADER } from "@/lib/seo-metadata";
 
 const protectedPrefixes = ["/app", "/onboarding", "/admin"];
+
+function withNoIndex(response: NextResponse) {
+  response.headers.set(NOINDEX_ROBOTS_HEADER.key, NOINDEX_ROBOTS_HEADER.value);
+  return response;
+}
 
 export async function middleware(request: NextRequest) {
   let response = NextResponse.next({ request });
@@ -28,10 +34,10 @@ export async function middleware(request: NextRequest) {
     loginUrl.pathname = "/login";
     loginUrl.search = "";
     loginUrl.searchParams.set("next", `${request.nextUrl.pathname}${request.nextUrl.search}`);
-    return NextResponse.redirect(loginUrl);
+    return withNoIndex(NextResponse.redirect(loginUrl));
   }
 
-  return response;
+  return withNoIndex(response);
 }
 
 export const config = {
