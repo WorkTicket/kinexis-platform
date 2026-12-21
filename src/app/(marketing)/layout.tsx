@@ -1,9 +1,11 @@
 import Link from "next/link";
 import Image from "next/image";
+import { SkipLink } from "@/components/SkipLink";
 
 export default function MarketingLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen bg-white text-[#0A1230]">
+      <SkipLink />
       <header className="connect-header">
         <div className="connect-container connect-header__inner">
           <Link href="/" className="flex items-center">
@@ -17,7 +19,7 @@ export default function MarketingLayout({ children }: { children: React.ReactNod
           </nav>
         </div>
       </header>
-      <main>{children}</main>
+      <main id="main-content">{children}</main>
       <footer className="connect-container connect-footer">
         <Link href="/privacy">Privacy</Link>
         <Link href="/terms">Terms</Link>

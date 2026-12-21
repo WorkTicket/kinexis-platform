@@ -94,16 +94,16 @@ export default function PricingClient() {
   }
 
   return (
-    <main className="pricing-page">
+    <div className="pricing-page">
       <div className="connect-container">
-        <header className="section-heading section-heading--center pricing-heading">
+        <div className="section-heading section-heading--center pricing-heading">
           <p className="eyebrow">Simple monthly pricing</p>
           <h1>Choose the follow-up system your team needs.</h1>
           <p>
             Every paid plan includes missed-call detection, two-way
             conversations, and one Connect phone number.
           </p>
-        </header>
+        </div>
         <div className="pricing-grid">
           {plans.map((p) => (
             <article
@@ -165,6 +165,6 @@ export default function PricingClient() {
           </div>
         </section>
       </div>
-    </main>
+    </div>
   );
 }

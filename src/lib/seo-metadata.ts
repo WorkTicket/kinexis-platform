@@ -3,6 +3,12 @@ import type { Metadata } from "next";
 export const CONNECT_SITE_URL = "https://connect.kinexisdigital.com";
 export const CONNECT_METADATA_BASE = new URL(CONNECT_SITE_URL);
 
+export const CONNECT_OG_IMAGE = {
+  url: "/assets/connect/brand/connect-social.webp",
+  width: 1200,
+  height: 630,
+} as const;
+
 /** Keep auth, onboarding, billing, and dashboard URLs out of search results. */
 export const NOINDEX_ROBOTS: NonNullable<Metadata["robots"]> = {
   index: false,
@@ -42,14 +48,25 @@ export const NOINDEX_HEADER_SOURCES = [
   "/api/:path*",
 ] as const;
 
+export const HOME_PAGE_TITLE =
+  "Missed-Call Text-Back for Businesses | KINEXIS Connect";
+
 export const homePageMetadata: Metadata = {
   title: {
-    absolute: "Missed-Call Text-Back for Service Businesses | KINEXIS Connect",
+    absolute: HOME_PAGE_TITLE,
   },
   description:
     "Automatically text customers after unanswered calls, manage two-way replies in one inbox, and track recovered leads with KINEXIS Connect for service businesses.",
   alternates: {
     canonical: `${CONNECT_SITE_URL}/`,
+  },
+  openGraph: {
+    type: "website",
+    url: `${CONNECT_SITE_URL}/`,
+    title: HOME_PAGE_TITLE,
+    description:
+      "Automatically text customers after unanswered calls, manage two-way replies in one inbox, and track recovered leads with KINEXIS Connect for service businesses.",
+    images: [CONNECT_OG_IMAGE],
   },
 };
 
@@ -61,5 +78,43 @@ export const pricingPageMetadata: Metadata = {
     "Compare KINEXIS Connect monthly plans for missed-call follow-up, two-way customer conversations, team inbox tools, and lead analytics.",
   alternates: {
     canonical: `${CONNECT_SITE_URL}/pricing`,
+  },
+  openGraph: {
+    type: "website",
+    url: `${CONNECT_SITE_URL}/pricing`,
+    title: "Pricing | KINEXIS Connect",
+    description:
+      "Compare KINEXIS Connect monthly plans for missed-call follow-up, two-way customer conversations, team inbox tools, and lead analytics.",
+    images: [CONNECT_OG_IMAGE],
+  },
+};
+
+export const loginPageMetadata: Metadata = {
+  title: {
+    absolute: "Log in | KINEXIS Connect",
+  },
+  description: "Log in to KINEXIS Connect to open your inbox and review missed calls.",
+  openGraph: {
+    type: "website",
+    url: `${CONNECT_SITE_URL}/login`,
+    title: "Log in | KINEXIS Connect",
+    description: "Log in to KINEXIS Connect to open your inbox and review missed calls.",
+    images: [CONNECT_OG_IMAGE],
+  },
+};
+
+export const signupPageMetadata: Metadata = {
+  title: {
+    absolute: "Sign up | KINEXIS Connect",
+  },
+  description:
+    "Create a KINEXIS Connect account to follow up on missed calls automatically.",
+  openGraph: {
+    type: "website",
+    url: `${CONNECT_SITE_URL}/signup`,
+    title: "Sign up | KINEXIS Connect",
+    description:
+      "Create a KINEXIS Connect account to follow up on missed calls automatically.",
+    images: [CONNECT_OG_IMAGE],
   },
 };

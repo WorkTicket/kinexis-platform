@@ -1,0 +1,19 @@
+# KINEXIS Connect
+
+> Missed-call text-back software for service businesses. KINEXIS Connect automatically texts customers after unanswered calls, keeps two-way replies in one inbox, and tracks recovered leads.
+
+KINEXIS Connect is a product of Kinexis Digital.
+
+## Product
+
+- [Home](https://connect.kinexisdigital.com/): Product overview for missed-call text-back.
+- [Pricing](https://connect.kinexisdigital.com/pricing): Starter $49/month, Professional $99/month, and Premium $149/month.
+- [Sign up](https://connect.kinexisdigital.com/signup): Create a KINEXIS Connect account.
+- [Log in](https://connect.kinexisdigital.com/login): Open an existing Connect inbox.
+
+## Kinexis Digital
+
+- [Kinexis Digital](https://www.kinexisdigital.com/): Website plans for local service businesses. Monthly website plans are $0 down, and every plan starts with a free homepage preview delivered in 2 business days.
+- [Contact](https://www.kinexisdigital.com/contact): Call, email, or send a message.
+- Email: hello@kinexisdigital.com
+- Phone: (307) 500-3371

@@ -34,6 +34,27 @@ body {
   line-height: 1.5;
 }
 
+.skip-link {
+  background: var(--navy);
+  border: 2px solid white;
+  border-radius: 8px;
+  color: white;
+  font-weight: 800;
+  left: 1rem;
+  padding: .7rem 1rem;
+  position: absolute;
+  text-decoration: none;
+  top: -100%;
+  z-index: 100;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 3px;
+  top: 1rem;
+}
+
 img, picture, svg, video { max-width: 100%; }
 :where(p, li, label, small, dd, dt) { overflow-wrap: break-word; }
 
@@ -121,6 +142,8 @@ a { color: inherit; }
 .auth-description { color: var(--muted); font-size: 1rem; margin: 1rem 0 2rem; max-width: 46ch; }
 .auth-form { display: grid; gap: 1.1rem; }
 .auth-form label { color: var(--ink); display: grid; font-size: .875rem; font-weight: 700; gap: .45rem; }
+.auth-field { display: grid; gap: .45rem; }
+.auth-field label { color: var(--ink); font-size: .875rem; font-weight: 700; }
 .auth-form input {
   background: white;
   border: 2px solid #CBD4E6;
