@@ -21,7 +21,7 @@ export async function GET(request: Request) {
   // sent to a server route. Return a tiny same-origin bridge so the browser can
   // carry that fragment to the client reset page for Supabase to consume.
   if (isRecovery && !code && !tokenHash) {
-    return withNoIndex(new NextResponse(`<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer"><title>Continue password recovery</title></head><body><p>Continuing password recovery…</p><script>window.location.replace('/reset-password' + window.location.hash);</script><noscript><a href="/forgot-password">Request a new recovery link</a></noscript></body></html>`, {
+    return withNoIndex(new NextResponse(`<!doctype html><html><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><title>Continue password recovery</title></head><body><p>Continuing password recovery…</p><script>window.location.replace('/reset-password' + window.location.hash);</script><noscript><a href="/forgot-password">Request a new recovery link</a></noscript></body></html>`, {
       headers: {
         "Cache-Control": "no-store",
         "Content-Type": "text/html; charset=utf-8",

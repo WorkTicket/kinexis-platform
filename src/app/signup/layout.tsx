@@ -1,9 +1,6 @@
-import type { Metadata } from "next";
-import { NOINDEX_ROBOTS } from "@/lib/seo-metadata";
+import { signupPageMetadata } from "@/lib/seo-metadata";
 
-export const metadata: Metadata = {
-  robots: NOINDEX_ROBOTS,
-};
+export const metadata = signupPageMetadata;
 
 export default function SignupLayout({ children }: { children: React.ReactNode }) {
   return children;

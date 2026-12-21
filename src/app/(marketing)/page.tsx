@@ -1,5 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { homeJsonLd } from "@/lib/structured-data";
 
 export { homePageMetadata as metadata } from "@/lib/seo-metadata";
 
@@ -15,6 +17,7 @@ const features = [
 export default function Home() {
   return (
     <>
+      <JsonLd data={homeJsonLd} />
       <section className="connect-hero">
         <div className="connect-container connect-hero__grid">
           <div className="connect-hero__copy">

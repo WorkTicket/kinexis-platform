@@ -6,10 +6,6 @@ import { AuthNotice, AuthShell } from "@/components/auth/AuthShell";
 import { createSupabaseBrowserClient } from "@/lib/db/supabase-browser";
 
 export default function SignupPage() {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [name, setName] = useState("");
-  const [business, setBusiness] = useState("");
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -18,6 +14,11 @@ export default function SignupPage() {
     e.preventDefault();
     setLoading(true);
     setError("");
+    const form = new FormData(e.currentTarget);
+    const email = String(form.get("email") ?? "");
+    const password = String(form.get("password") ?? "");
+    const name = String(form.get("name") ?? "");
+    const business = String(form.get("organization") ?? "");
     const supabase = createSupabaseBrowserClient();
     const { data, error: signUpError } = await supabase.auth.signUp({
       email,
@@ -46,12 +47,32 @@ export default function SignupPage() {
       ) : (
         <>
           {error && <AuthNotice tone="error">{error}</AuthNotice>}
-          <form onSubmit={submit} className="auth-form">
-            <label>Full name<input autoComplete="name" required value={name} onChange={(event) => setName(event.target.value)} /></label>
-            <label>Business name<input autoComplete="organization" required value={business} onChange={(event) => setBusiness(event.target.value)} /></label>
-            <label>Email address<input type="email" autoComplete="email" required value={email} onChange={(event) => setEmail(event.target.value)} /></label>
-            <label>Password<input type="password" autoComplete="new-password" minLength={8} required value={password} onChange={(event) => setPassword(event.target.value)} /><span className="field-hint">Use at least 8 characters.</span></label>
-            <button className="brand-button" disabled={loading}>{loading ? "Creating account…" : "Create account"}</button>
+          <form
+            action="/signup"
+            method="post"
+            onSubmit={submit}
+            className="auth-form"
+            toolname="signup"
+            tooldescription="Create a KINEXIS Connect account with a name, business, email, and password."
+          >
+            <div className="auth-field">
+              <label htmlFor="signup-name">Full name</label>
+              <input id="signup-name" name="name" autoComplete="name" required toolparamdescription="Account holder full name" />
+            </div>
+            <div className="auth-field">
+              <label htmlFor="signup-organization">Business name</label>
+              <input id="signup-organization" name="organization" autoComplete="organization" required toolparamdescription="Business name" />
+            </div>
+            <div className="auth-field">
+              <label htmlFor="signup-email">Email address</label>
+              <input id="signup-email" name="email" type="email" autoComplete="email" required toolparamdescription="Account email address" />
+            </div>
+            <div className="auth-field">
+              <label htmlFor="signup-password">Password</label>
+              <input id="signup-password" name="password" type="password" autoComplete="new-password" minLength={8} required toolparamdescription="New account password, at least 8 characters" />
+              <span className="field-hint">Use at least 8 characters.</span>
+            </div>
+            <button className="brand-button" type="submit" disabled={loading}>{loading ? "Creating account…" : "Create account"}</button>
           </form>
           <p className="auth-legal">By continuing, you agree to the <Link href="/terms">Terms</Link>, <Link href="/privacy">Privacy Policy</Link>, and <Link href="/sms-policy">SMS Policy</Link>.</p>
         </>
